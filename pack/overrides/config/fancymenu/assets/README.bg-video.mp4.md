@@ -1,3 +1,3 @@
-[bg-video.mp4](https://github.com/ashbillzw/niijima-railways-modpack/blob/1c0ac0d20c51583fda27c563ef4ae3fa1210efb0/pack/overrides/config/fancymenu/assets/bg-video.mp4)
+[bg-video.mp4](https://github.com/ashbillzw/niijima-railways-modpack/blob/0ab0fb60c0852f9fdd16bd7b45053bd649ee1666/pack/overrides/config/fancymenu/assets/bg-video.mp4)
 
-原文件 100865518 字节，Git blob `4bbe0f5b3afd350e144375c4d0bc823815b2f8cc`。
+原文件 26550495 字节，Git blob `aab5a39cc8c4b9fafd8bf93e34c7aac9153d3950`。
