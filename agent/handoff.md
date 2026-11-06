@@ -1,5 +1,75 @@
 # Agent 交接与通用维护要求
 
+## 2026-11-06 · 精确混药与动力泵整批输入 / test0023
+
+正式 main 工作树仍为 `D:/mydata/Agents/Minecraft相关/临时工作区/TrainResync-main-cleanup-20261106`。TrainResync **1.6.0.v** 修正原生混药按显示层数加权的问题，改用实际 mB；150 mB A60秒＋250 mB B60秒现在为400 mB、A22.5秒＋B37.5秒。相同药液正常按mB流转；Create开放管口对不同药液复用已有缓存，满250 mB才调用原生混药及声音／后续反应，停泵保留，反抽可取回。仅直接调用Forge接口的其他设备若不提供完整250 mB则拒收，不额外给锅创建缓存。
+
+离线build、既有1001容量状态检查及309项定向断言通过，未启动游戏验证Mixin加载、声音、警告与爆炸。包内JAR及shared引用更新为v；845150字节，SHA-256 `eedd72190c4aa52c4f2f836dcd7aee9d989d2416a60db23b4160f6b03f5fa3a4`。普通build与build-test成功，新 **test0023／pack-id23** 已登记到Prism维护索引及本机packs，固定ZIP：`D:/mydata/Agents/Minecraft相关/本地资源/启动器整合包发布/packs/新岛铁道 v1.6.test0023.zip`（589386167字节）。旧包保留，未改既有游戏实例、未提交、未上传服务器。
+
+规则与测试边界见[炼药锅专题文末实现记录](物品整合/炼药锅全模组兼容排查.md)。测试脚本、构建日志及旧u版备份在仓库外 `临时测试/炼药锅混药-20261106/`。没有修改HTML题库或新增待办；下文u版交付记录保留为历史。
+
+## 2026-11-06 · 女仆灰烬清理 / test0022
+
+用户批准按最小方案扩展铲雪任务，沿用全部原行为。正式 main 工作树（路径同下节）新增 23 行 TaskSnowMixin，只对 canHarvest 返回值追加 supplementaries:ash；原有雪层、寻路、清理、掉落、工具损耗不变，无新任务或配置。1.6.0.u 包含下节已完成的精简改动，未合并诊断分支。
+
+Gradle build、既有检查、成品字节码核对及两种打包通过。包内 JAR 和 shared 的 __master__ 引用同步为 u；JAR 840847 字节，SHA-256 09c59f13210a7cee5f920e15575c370b5a4f1dffdea9e6a988826156d980b674。新 test0022／pack-id 22 已登记至 Prism 维护索引和本机 packs，固定 ZIP 为 `D:/mydata/Agents/Minecraft相关/本地资源/启动器整合包发布/packs/新岛铁道 v1.6.test0022.zip`（589382173 字节）；旧包保留。
+
+未修改既有游戏实例、未启动游戏、未上传服务器、未提交。持铲清理收灰烬并扣 1 点耐久；空手清理没有掉落，均按上游原任务。实际游戏效果尚未验证。详见[评估与实现记录](模组管理/女仆铲雪适配灰烬评估-20261106.md)。本轮日志及前版 JAR 在仓库外 `临时工作区/maid-ash-implementation-20261106/`。
+
+## 2026-11-06 · AI 代码精简 / test0021
+
+用户批准保持行为的 AI 代码精简。正式源码在独立 main 工作树 D:/mydata/Agents/Minecraft相关/临时工作区/TrainResync-main-cleanup-20261106，原仓库维持诊断分支。合并重复 Mixin、集中建锅/排液/洗涤规则后，正式 Java 净减62行、4个文件。诊断分支仅增加6行，共享信号组汇集及移出循环不变量。具体等价依据和未实施候选见 TrainResync 的 agent/AI代码精简审计-20261106.md。
+
+正式 TrainResync 1.6.0.t 已编译并更新包内 JAR，两服共享 __master__ 引用同步为 t。JAR 839680字节，SHA-256 9cca7468b66869a9b6fa9724f57507a4492da002c8c618b297535ceb6639676e。离线 build、既有1001容量状态检查、诊断 compileJava 通过；普通 build.bat / build-test.bat 成功。新 test0021 / pack-id 21 已注册到 Prism 维护索引和本机 packs，ZIP 为 D:/mydata/Agents/Minecraft相关/本地资源/启动器整合包发布/packs/新岛铁道 v1.6.test0021.zip（589381107字节）。
+
+源码和交付改动未提交；保留原有其他任务修改，未改现有游戏实例，未实际运行游戏或部署服务器。发布前 master 仍需提供 t JAR。备份及本轮日志位于仓库外 临时分析/trainresync-ai-audit-20261106/。下方 test0020 记录保留为历史。
+
+## 2026-11-06 · D 盘本机 test0020
+
+同步后按用户要求重新构建正式 TrainResync main `15f5ed0`（1.6.0.s），更新包内同名 JAR；Gradle build 与 1001 种容量状态检查通过。JAR 为 843160 字节，SHA-256 `43d04ab75de1d44e1ae0325f8824c0bf05c8966215a005d133ded1f4c6a93717`。本机编译产物取代此前另一机的同版本二进制，不包含独立 debugger／诊断分支的新功能；编译后已恢复原诊断分支 checkout。
+
+普通 `build.bat` 与 `build-test.bat` 成功，产物为 `build/pack.zip`（130986166 字节）与 `build/pack-test.zip`（589383653 字节）。测试序号按已登记的 19 接续为 **test0020／pack-id 20**，已写入 Prism 维护索引和本机 packs 索引。固定 ZIP：`D:/mydata/Agents/Minecraft相关/本地资源/启动器整合包发布/packs/新岛铁道 v1.6.test0020.zip`。包索引 files 为空，只包含正式 TrainResync s；旧包和旧条目保留，未改现有游戏实例。题库没有变化，可使用 test0020 继续本轮复测。
+
+日志与临时构建脚本位于仓库外 `D:/mydata/Agents/Minecraft相关/工具/prism-build/delivery-20261106/`。未部署服务器、未启动游戏；本次交付改动尚未提交或推送。
+
+## 2026-11-06 · test0019 注册与三仓提交
+
+**交付状态更新（2026-11-06）：** 已统一构建并注册 **pack-id 19 / test0019**，包含TrainResync 1.6.0.s的炼药锅与全屏修复。提交检查时将Chloride Mixin改为目标类直接引用，去除@Pseudo；Gradle build及既有容量自检再次通过。最终包内JAR SHA-256为 `26167c9a6dd3137fbe8fa5c1dbdb019de19a1cfa8ce051167613f25eaee1a938`。普通build与build-test成功；本地测试ZIP为589392252字节。启动器源码索引和本机packs索引均已登记，未上传生产服务器。现有test0018仍为此前手动更新的s构建；新安装test0019使用本次最终构建。游戏实测尚待用户反馈。
+
+## 2026-11-06 · 炼药锅第三轮refresh / test0018
+
+状态更新（2026-11-06第三轮refresh）：B10.4／B10.5通过移出，B11无效题归档，B12改成具体蜂蜜注取题；新增声音及“仅混入新药时判定”复测，现110题。TrainResync 1.6.0.s已统一编译并替换test0018，普通build通过；等用户游戏反馈。详见[mini todo](物品整合/炼药锅测试反馈-20261019.md)。
+
+交付更新（2026-11-06 04:55 +08:00）：TrainResync 1.6.0.s已统一构建，包含本轮炼药锅修复及另一任务的F11保存／主菜单前置。已替换pack/overrides及现有test0018实例中的TrainResync JAR，设置与存档未动；shared引用仍指向同名s版。SHA-256：`c21bbdc11f4f20e9bc5425f0f8642cdaf37c111a62c0644626ba6080bbfd64d6`，843126字节。普通build.bat成功，build/pack.zip为130994334字节。本轮未生成新的build-test实例；游戏行为待用户复测。
+
+并行构建曾产生仅含窗口修改的同名隔离s版，不要用其覆盖上述SHA-256的统一交付。两仓源码与文档尚未提交。
+
+## 2026-11-06 · F11 保存与启动前置
+
+> **历史状态（已由本轮统一交付替代）：04:51决定等待统一构建。** 用户要求等另一项炼药锅工作完成后一起编译，已停止后续构建、打包和部署。下文构建记录是此前中间状态：包内 s JAR 与普通 pack.zip 包含当时并行修改的炼药锅代码，不能作为两项工作共同完成后的最终验收产物；隔离源码构建虽已结束，但未替换包内文件。源码保留，当前游戏实例未替换。统一构建时重新生成 JAR 和整合包，再开展游戏验收。
+
+用户要求的两项行为已纳入 TrainResync 1.6.0.s：Chloride 完成 F11 模式切换后立即保存其配置及 options.txt；游戏首次进入已无加载遮罩的 TitleScreen／FancyMenu random_video 页时，通过 GLFW 请求前置一次。视频页使用原生 identifier；没有新增运行依赖、强制全屏、持续置顶或重复抢焦点。Windows 仍可拒绝前置请求，源码和静态检查不能代替实际游戏验证。
+
+具体机制、源码证据及测试范围见 [TrainResync 配置说明](../../Create-Train-Resync/agent/配置.md)。当前实例的 F11 保存不会影响另一份新实例；包内 fullscreen:true／Chloride BORDERLESS 默认值本轮不改。
+
+新 JAR 843126 字节，SHA-256 `60C40C87C0D50655C65291AFF5FD5BB8CC906AA9C88F95520BD39793BBFDE549`；已替换 `pack/overrides/mods/trainresync-1.6.0.r-all.jar`，shared 引用同步为 `trainresync-1.6.0.s-all.jar.ablink`，仍为 `__master__`。旧 r JAR／引用备份在仓库外 `window-behavior-20261106/previous-distribution/`。分发前仍需对应分支提供 s JAR。
+
+gradlew.bat build 与静态核对通过，普通 build.bat 成功，产物 build/pack.zip。没有运行 build-test 或生成新 pack-id／test-id；test0018 及正在使用的实例尚未替换，未部署线上。未 commit／push，未改启动器代码。下方此前 r 的测试交付仍是当时状态，本节只更新包内当前分发源。
+
+## 2026-11-06 · 炼药锅第二轮refresh
+
+状态更新（2026-11-06第二轮refresh）：最新04:11导出中B08.1–B08.8、B09、B10.1–B10.3共12项通过，均已归档移出HTML（包括有评论者）。新增用户要求的B10.5跨阈值爆炸测试；现108题，从B10.4继续。三条评论的答复及边界见mini todo顶部。本轮仅改题库和文档，实例仍为已更新的TrainResync r。
+
+第一轮“119题、B08待实测”已过时；本轮原始JSON与通过项详见[反馈记录](物品整合/炼药锅测试反馈-20261019.md)。未修改Java或构建产物，未提交。
+
+## 2026-11-06 · 炼药锅 refresh / test0018（第一轮历史）
+
+2026-11-06 03:47 已在用户退出游戏后，将当前 Prism `新岛铁道 v1.6.test0013/minecraft/mods` 的旧 TrainResync o 替换为 r。旧 JAR 备份在仓库外 `cauldron-test-page/refresh-20261106/instance-backup/`，复制前后 SHA-256 一致：`0835E1503A79C3C12D4C05A3A1B6E38865B8C7E76012E12B68D1B392C7D6A057`。实例根已有 token 114514／pack-id 13，满足新版模块启用条件；未改实例名称、pack-id、配置或存档。目录仍叫 test0013，此实例已是手动更新 JAR 的复测副本。
+
+普通 `build.bat` 成功。全量测试包首次因 PowerShell 7 进程继承给 Windows PowerShell 5 的模块路径导致 Get-FileHash 无法加载而失败；仅在调用进程恢复系统模块目录后重新执行原 build-test.bat 成功，没有修改构建脚本。由于另一机已使用 test0014–0017，本地忽略目录的序号基线由13校准为17，生成 `test0018`（589385655字节），pack-id 18 已登记到启动器维护源和本地 packs，独立 ZIP 已就位。旧13条目和旧ZIP保留，14–17未在本机补造条目。定点检查包索引为1.6.test0018、files为空，包内仅新版TrainResync r。
+
+最新反馈与119题HTML见[refresh记录](物品整合/炼药锅测试反馈-20261019.md)。原始JSON已入库归档；B07移出、B08拆分，游戏复测未进行。下方旧测试交付记录保留为历史。本轮refresh新改动尚未提交／推送，与此前三仓已完成推送区分。
+
 ## 2026-11-06 · 本轮续作
 
 现有模组汉化续作：新增 42 个中文键、纠正或扩展 29 条，共 71 条，详见[汉化交付与保留边界](模组管理/汉化/资源交付与代码层残留-20261018.md)。用户限制 Mixin 必须同时满足面向玩家、理解收益、无非 Mixin 途径；本轮 KJS 六类按钮使用 Forge 事件，只有 RPL 两段连接失败提示新增一个可选客户端 Mixin。
