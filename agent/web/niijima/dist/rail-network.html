@@ -7,19 +7,19 @@
   <style>
     body { margin: 0; background: #e8e8e5; }
     .network-page { height: 100dvh; display: flex; flex-direction: column; }
-    .network-view {
-      flex: 1; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr);
+    .network-view { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+    .network-view > * { grid-area: 1 / 1; }
+    main { min-width: 0; min-height: 0; container-type: size; overflow: auto; scrollbar-width: none; overscroll-behavior: contain; }
+    .sheet {
+      display: grid; place-items: center; width: max-content; min-width: 100%; min-height: 100%;
       background-image: linear-gradient(to right, #c1c2be 0, #c1c2be .4px, transparent .85px),
                         linear-gradient(to bottom, #c1c2be 0, #c1c2be .4px, transparent .85px);
       background-size: calc(44px * var(--zoom, 1)) calc(44px * var(--zoom, 1));
-      background-position: calc(50% - var(--scroll-x, 0px)) calc(50% - var(--scroll-y, 0px)); }
-    main { min-width: 0; min-height: 0; container-type: size; overflow: auto; scrollbar-width: none; overscroll-behavior: contain; }
-    .sheet {
-      display: grid; place-items: center; width: max-content; min-width: 100%; min-height: 100%; }
+      background-position: center; }
     .sheet img { display: block; width: calc(min(94cqw, 94cqh * var(--ratio, 1.2162162162)) * var(--zoom, 1)); height: auto; user-select: none; }
     main.zoomed { cursor: grab; }
     main.dragging { cursor: grabbing; }
-    .editions { padding: 8px 10px 0; display: flex; align-items: flex-start; gap: 8px; pointer-events: none; color: #444; font: 13px/1.4 "Noto Sans SC", "Niijima Meow"; }
+    .editions { align-self: start; z-index: 1; padding: 8px 10px 0; display: flex; align-items: flex-start; gap: 8px; pointer-events: none; color: #444; font: 13px/1.4 "Noto Sans SC", "Niijima Meow"; }
     .credit { background: #e8e8e5f2; color: inherit; font-size: .5em; padding: 2px 5px; }
     .edition-picker { position: relative; margin-left: auto; pointer-events: auto; }
     .edition-picker summary, .edition-list button {
@@ -37,6 +37,10 @@
     .edition-list button { display: block; width: 100%; border: 0; padding: 3px 9px; text-align: right; background: transparent; }
     .edition-list button:is(:hover, :focus-visible, [aria-pressed="true"]) { background: #ddded8; }
     .credit { min-width: 0; overflow-wrap: anywhere; }
+    .network-view:has(> .map-loading:not([hidden])) > .editions {
+      .credit { visibility: hidden; }
+      summary { filter: brightness(0) invert(1); }
+    }
   </style>
   <!--# include virtual="/v3/_includes/head.html" -->
 </head>
@@ -48,31 +52,35 @@
     <details class="edition-picker" aria-label="绘图日期">
       <summary class="featured">2026.11.11</summary>
       <div class="edition-list">
-        <button type="button" class="featured" value="assets/rail-network-v15.svg" data-width="3600" data-height="2960">2026.11.11</button>
-        <button type="button" value="/synology-root/minecraft/assets/rail-network/2026-09-27.svg" data-width="909" data-height="909" data-author="幻风zyt">（非公式）2026.09.27</button>
-        <button type="button" value="/synology-root/minecraft/assets/rail-network/2026-03-01.svg?v=2" data-width="965" data-height="728" data-author="Itinatsunoyaku">（非公式）2026.03.01</button>
-        <button type="button" value="/synology-root/minecraft/assets/rail-network/2025-12-26.png" data-width="5632" data-height="4608">2025.12.26</button>
-        <button type="button" value="/synology-root/minecraft/assets/rail-network/2025-11-12.png" data-width="5650" data-height="6000">2025.11.12</button>
-        <button type="button" value="/synology-root/minecraft/assets/rail-network/2025-10-13.png" data-width="2014" data-height="2060">2025.10.13</button>
-        <button type="button" value="/synology-root/minecraft/assets/rail-network/2025-10-13-plan.png" data-width="2014" data-height="2060">(规划）2025.10.13</button>
-        <button type="button" class="featured" value="/synology-root/minecraft/assets/rail-network/2025-09-14.svg?v=2" data-width="524" data-height="432">2025.09.14</button>
-        <button type="button" class="featured" value="/synology-root/minecraft/assets/rail-network/2024-end.svg?v=2" data-width="410" data-height="177">2024年末</button>
-        <button type="button" value="/synology-root/minecraft/assets/rail-network/2024-early-plan.png" data-width="3040" data-height="1703">（规划）2024年初</button>
+        <button type="button" data-mapdate="2026-11-14" value="/synology-root/minecraft/assets/rail-network/2026-11-14-plan.svg" data-width="1433.123291015625" data-height="1768.4308776855469" data-author="KirizakiKnad">（规划）2026.11.14</button>
+        <button type="button" class="featured" data-mapdate="2026-11-11" value="assets/rail-network-v15.svg?v=20261114b" data-width="3600" data-height="2960" aria-pressed="true">2026.11.11</button>
+        <button type="button" data-mapdate="2026-09-27" value="/synology-root/minecraft/assets/rail-network/2026-09-27.svg" data-width="909" data-height="909" data-unofficial data-author="幻风zyt">（非公式）2026.09.27</button>
+        <button type="button" data-mapdate="2026-03-01" value="/synology-root/minecraft/assets/rail-network/2026-03-01.svg?v=2" data-width="965" data-height="728" data-unofficial data-author="Itinatsunoyaku">（非公式）2026.03.01</button>
+        <button type="button" data-mapdate="2025-12-26" value="/synology-root/minecraft/assets/rail-network/2025-12-26.png" data-width="5632" data-height="4608">2025.12.26</button>
+        <button type="button" data-mapdate="2025-11-12" value="/synology-root/minecraft/assets/rail-network/2025-11-12.png" data-width="5650" data-height="6000">2025.11.12</button>
+        <button type="button" data-mapdate="2025-10-13" value="/synology-root/minecraft/assets/rail-network/2025-10-13.png" data-width="2014" data-height="2060">2025.10.13</button>
+        <button type="button" data-mapdate="2025-10-13-plan" value="/synology-root/minecraft/assets/rail-network/2025-10-13-plan.png" data-width="2014" data-height="2060">(规划）2025.10.13</button>
+        <button type="button" class="featured" data-mapdate="2025-09-14" value="/synology-root/minecraft/assets/rail-network/2025-09-14.svg?v=2" data-width="524" data-height="432">2025.09.14</button>
+        <button type="button" class="featured" data-mapdate="2024-end" value="/synology-root/minecraft/assets/rail-network/2024-end.svg?v=2" data-width="410" data-height="177">2024年末</button>
+        <button type="button" data-mapdate="2024-early-plan" value="/synology-root/minecraft/assets/rail-network/2024-early-plan.png" data-width="3040" data-height="1703">（规划）2024年初</button>
       </div>
     </details>
   </div>
+  <div class="map-loading" role="status" hidden>地图加载中。。。</div>
   <main aria-label="乘换案内" tabindex="0">
-    <div class="sheet"><img src="assets/rail-network-v15.svg" alt="主服铁道线路与换乘站" width="3600" height="2960" draggable="false"></div>
+    <div class="sheet"><noscript><img src="assets/rail-network-v15.svg?v=20261114b" alt="主服铁道线路与换乘站" width="3600" height="2960" draggable="false"></noscript></div>
   </main>
   </div>
   <script>
     const view = document.querySelector('main');
-    const network = view.closest('.network-view');
-    view.addEventListener('scroll', () => {
-      network.style.setProperty('--scroll-x', view.scrollLeft + 'px');
-      network.style.setProperty('--scroll-y', view.scrollTop + 'px');
-    });
-    const image = view.querySelector('img');
+    const image = new Image();
+    image.alt = '主服铁道线路与换乘站';
+    image.draggable = false;
+    view.querySelector('.sheet').append(image);
+    const loading = document.querySelector('.map-loading');
+    const initialMessage = loading.textContent;
+    let download;
+    let imageUrl;
     let zoom = 1;
     const picker = document.querySelector('.edition-picker');
     const summary = picker.querySelector('summary');
@@ -83,18 +91,51 @@
       for (const item of editions) item.setAttribute('aria-pressed', String(item === edition));
       summary.textContent = edition.textContent;
       summary.classList.toggle('featured', edition.classList.contains('featured'));
-      image.width = Number(width);
-      image.height = Number(height);
       view.style.setProperty('--ratio', width / height);
-      image.src = edition.value;
-      credit.textContent = author ? `非公式，线路及车站的名称及译名等可能与实际有偏差；制作：${author}` : '';
+      const notice = edition.hasAttribute('data-unofficial') ? '非公式，线路及车站的名称及译名等可能与实际有偏差；' : '';
+      credit.textContent = author ? `${notice}制作：${author}` : '';
       credit.hidden = !author;
       zoom = 1;
-      network.style.setProperty('--zoom', zoom);
+      view.style.setProperty('--zoom', zoom);
       view.classList.remove('zoomed');
       view.scrollTo(0, 0);
+      if (edition.value === image.dataset.edition && (!loading.hidden || image.naturalWidth)) return;
+      const previous = download;
+      const request = new XMLHttpRequest();
+      download = request;
+      previous?.abort();
+      if (imageUrl) URL.revokeObjectURL(imageUrl);
+      image.removeAttribute('src');
+      image.dataset.edition = edition.value;
+      image.width = Number(width);
+      image.height = Number(height);
+      view.hidden = true;
+      loading.textContent = initialMessage;
+      loading.hidden = false;
+      request.open('GET', edition.value);
+      request.responseType = 'blob';
+      request.onprogress = ({ loaded, total, lengthComputable }) => {
+        if (download !== request || !loaded) return;
+        const mib = bytes => (bytes / 1048576).toFixed(1);
+        loading.textContent = lengthComputable && total > 0
+          ? `地图加载中：${mib(loaded)} / ${mib(total)} MiB（${Math.floor(loaded / total * 100)}%）`
+          : `地图加载中：${mib(loaded)} MiB`;
+      };
+      request.onloadend = async () => {
+        if (download !== request) return;
+        if (request.status === 200 && request.response) {
+          imageUrl = URL.createObjectURL(request.response);
+          image.src = imageUrl;
+          await image.decode().catch(() => {});
+        }
+        if (download !== request) return;
+        loading.hidden = true;
+        view.hidden = false;
+      };
+      request.send();
     }
-    showEdition(editions[0]);
+    const mapDate = new URLSearchParams(location.search).get('mapdate');
+    showEdition(editions.find(item => item.dataset.mapdate === mapDate) ?? picker.querySelector('button[aria-pressed="true"]'));
     for (const item of editions) item.addEventListener('click', () => {
       showEdition(item);
       picker.open = false;
@@ -132,7 +173,7 @@
       const x = (event.clientX - before.left) / before.width;
       const y = (event.clientY - before.top) / before.height;
       zoom = next;
-      network.style.setProperty('--zoom', zoom);
+      view.style.setProperty('--zoom', zoom);
       view.classList.toggle('zoomed', zoom > 1);
       const after = image.getBoundingClientRect();
       view.scrollBy(after.left + x * after.width - event.clientX, after.top + y * after.height - event.clientY);
